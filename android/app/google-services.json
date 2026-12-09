@@ -1,62 +1,33 @@
 {
   "project_info": {
-    "project_number": "224054895079",
-    "project_id": "dd-ai-9a31c",
-    "storage_bucket": "dd-ai-9a31c.firebasestorage.app"
+    "project_number": "960661765782",
+    "project_id": "aurexai-2026",
+    "storage_bucket": "aurexai-2026.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:224054895079:android:734bda2ec6f7fd94415d42",
+        "mobilesdk_app_id": "1:960661765782:android:75a09fa228eca8e642ccb7",
         "android_client_info": {
           "package_name": "com.aurex.ai"
         }
       },
       "oauth_client": [
         {
-          "client_id": "224054895079-rnur4npc7td0qn0oq97uo75lrca7aooh.apps.googleusercontent.com",
+          "client_id": "960661765782-mua04ihm69fi10t634d90vb9l4ijqnr8.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyCetlXOVY5eMhbB9v1osbli-3cnJJgAoGs"
+          "current_key": "AIzaSyD42jaZB-z_5PFun-vUF18k6udBqyk_ms4"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "224054895079-rnur4npc7td0qn0oq97uo75lrca7aooh.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
-        }
-      }
-    },
-    {
-      "client_info": {
-        "mobilesdk_app_id": "1:224054895079:android:c007634373603678415d42",
-        "android_client_info": {
-          "package_name": "com.ddai.user"
-        }
-      },
-      "oauth_client": [
-        {
-          "client_id": "224054895079-rnur4npc7td0qn0oq97uo75lrca7aooh.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
-      "api_key": [
-        {
-          "current_key": "AIzaSyCetlXOVY5eMhbB9v1osbli-3cnJJgAoGs"
-        }
-      ],
-      "services": {
-        "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "224054895079-rnur4npc7td0qn0oq97uo75lrca7aooh.apps.googleusercontent.com",
+              "client_id": "960661765782-mua04ihm69fi10t634d90vb9l4ijqnr8.apps.googleusercontent.com",
               "client_type": 3
             }
           ]
