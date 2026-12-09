@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5b2bdc">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="description" content="Your personal AUREX AI assistant.">
+  <title>AUREX AI</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png">
+  <link rel="stylesheet" href="/style.css?v=aurex-infrlo-login-v28">
+</head>
+<body>
+
+  <section id="ddaiAuthGate" class="ddai-auth-gate" aria-label="AUREX AI sign in">
+    <div class="ddai-login-screen ddai-login-home" id="ddaiLoginHome">
+      <div class="ddai-infrlo-hero">
+        <div class="ddai-infrlo-brand"><img src="/assets/aurex-user-mark.png" alt="AUREX AI logo"><span>AUREX AI</span></div>
+        <div class="ddai-infrlo-headline"><span>AUREX AI</span><span class="ddai-infrlo-domain">YOUR AI SPACE</span></div>
+        <p>Your personal AI space.<br>Think beyond. Create anything.</p>
+      </div>
+      <div class="ddai-home-actions">
+        <h1 class="ddai-infrlo-sign-title">Sign in to AUREX AI</h1>
+        <p class="ddai-infrlo-sign-copy">Use your account to continue to your AI workspace.</p>
+        <button class="ddai-auth-provider ddai-outline ddai-google-primary" id="ddaiGoogleLogin" type="button"><img class="ddai-provider-symbol google-symbol" src="/assets/google-g-official.svg" alt=""><span>Continue with Google</span></button>
+        <button class="ddai-auth-provider ddai-outline" id="ddaiAppleLogin" type="button"><svg class="ddai-provider-symbol apple-symbol" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.54c.02 2.23 1.96 2.97 1.98 2.98-.02.05-.31 1.06-1.02 2.1-.61.9-1.25 1.79-2.25 1.81-.98.02-1.3-.58-2.43-.58-1.12 0-1.48.56-2.4.6-.96.04-1.69-.97-2.3-1.87-1.25-1.82-2.2-5.15-.92-7.4.63-1.12 1.76-1.83 2.99-1.85.94-.02 1.82.64 2.4.64.57 0 1.65-.79 2.78-.67.47.02 1.8.19 2.65 1.43-.07.04-1.58.92-1.56 2.81ZM14.55 6.99c.51-.62.85-1.48.76-2.34-.74.03-1.64.49-2.17 1.1-.48.55-.9 1.43-.79 2.27.83.06 1.68-.42 2.2-1.03Z"/></svg><span>Continue with Apple</span></button>
+        <button class="ddai-auth-provider ddai-outline" id="ddaiEmailLogin" type="button"><svg class="ddai-provider-symbol email-symbol" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="9" y="12" width="14" height="9" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10 13 6 4.8 6-4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Continue with email</span></button>
+        <button class="ddai-auth-provider ddai-outline" id="ddaiGuestLogin" type="button"><img class="ddai-provider-symbol guest-emoji" src="/assets/aurex-mark.svg" alt="A"><span>Continue as Guest</span></button>
+        <div class="ddai-auth-terms">By continuing, you acknowledge that you have read<br>and agreed to our <strong>Terms of Service</strong> and <strong>Privacy<br>Policy</strong>.</div>
+        <div class="ddai-auth-message" id="ddaiHomeAuthMessage" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="ddai-login-screen ddai-login-form-screen" id="ddaiLoginFormScreen" hidden>
+      <button class="ddai-back" id="ddaiBackHome" type="button" aria-label="Back">‹</button>
+      <div class="ddai-form-brand"><img class="ddai-login-logo" src="/assets/aurex-user-mark.png" alt="AUREX AI logo"></div>
+      <h1>Log in or sign up</h1>
+      <p class="ddai-login-description">You’ll get smarter responses and can upload files, images and more.</p>
+      <form id="ddaiEmailForm" class="ddai-email-form">
+        <input id="ddaiEmail" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
+        <button class="ddai-email-submit" type="submit" id="ddaiEmailSubmit">Continue</button>
+      </form>
+      <div class="ddai-or"><span></span>OR<span></span></div>
+      <button class="ddai-auth-provider ddai-outline" id="ddaiGoogleLogin2" type="button"><img class="ddai-google-user-icon" src="/assets/google-mark-user.png" alt=""><span>ᴄᴏɴᴛɪɴᴜᴇ ᴡɪᴛʜ ɢᴏᴏɢʟᴇ</span></button>
+      <div class="ddai-auth-message" id="ddaiAuthMessage" role="status" aria-live="polite"></div>
+      <div class="ddai-auth-terms">Terms of Use · Privacy Policy</div>
+    </div>
+
+    <div class="ddai-login-screen ddai-password-screen" id="ddaiOtpScreen" hidden>
+      <div class="ddai-otp-hero">
+        <div class="ddai-infrlo-brand"><img src="/assets/aurex-user-mark.png" alt="AUREX AI logo"><span>AUREX AI</span></div>
+        <div class="ddai-infrlo-headline">Verify your email</div>
+        <p>One secure step to continue.</p>
+      </div>
+      <section class="ddai-otp-modal" role="dialog" aria-modal="true" aria-labelledby="ddaiOtpTitle">
+        <div class="ddai-otp-brand"><img src="/assets/aurex-user-mark.png" alt="AUREX AI logo"><span>AUREX AI</span></div>
+        <button class="ddai-otp-close" id="ddaiBackEmail" type="button" aria-label="Close">×</button>
+        <h1 id="ddaiOtpTitle">Verification code</h1>
+        <p class="ddai-otp-subtitle">Enter the 8-digit code sent to your email to continue with AUREX AI.</p>
+        <p class="ddai-otp-email" id="ddaiOtpHint"> </p>
+        <form id="ddaiOtpForm" class="ddai-otp-form">
+          <label class="ddai-otp-code-label" for="ddaiOtpCode">Code requested</label>
+          <input id="ddaiOtpCode" class="ddai-otp-cell ddai-otp-single" type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="Eight digit email verification code" placeholder="••••••••" pattern="[0-9]{8}" minlength="8" maxlength="8" required>
+          <div class="ddai-otp-copy-row"><button class="ddai-otp-copy" id="ddaiOtpCopy" type="button">Copy code</button><span class="ddai-otp-validity">Valid for 15 minutes · one use only</span></div>
+          <div class="ddai-otp-status" id="ddaiOtpMessage" role="status" aria-live="polite"></div>
+          <button class="ddai-otp-resend" id="ddaiResendOtp" type="button">Didn't receive a code? Resend (25)</button>
+          <button class="ddai-otp-continue" type="submit" id="ddaiOtpSubmit">Continue</button>
+        </form>
+      </section>
+    </div>
+  </section>
+
+  <div id="ddAiLaunchSplash" aria-label="AUREX AI opening screen"><img src="/assets/aurex-wordmark.svg" alt="AUREX AI pastel mascot and DD AI logo" class="launch-logo"><span class="launch-credit">© AUREX AI</span></div>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">☰</button>
+      <div class="chat-model-title">AUREX AI <span>⌄</span></div>
+      <div class="brand">
+        <img class="brand-avatar" src="/assets/aurex-user-mark.png" alt="AUREX AI logo">
+        <div class="brand-copy">
+          <div class="brand-name">AUREX AI</div>
+          <div class="brand-sub"><span class="status-dot"></span> ONLINE · PREMIUM AI EXPERIENCE</div>
+        </div>
+      </div>
+      <div class="topbar-actions"><button class="profile-open-btn" id="profileBtn" type="button" aria-label="Open profile" title="Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.4 3.1-5.2 7-5.2s6.3 1.8 7 5.2"/></svg></button><button class="new-chat-btn" id="ownerBtn" type="button" title="Owner access" aria-label="Owner access">＋</button></div>
+    </header>
+
+    <section class="intro">
+      
+      <h1>Think beyond.<br><span>Create anything.</span></h1>
+      <p>Ask questions, explore ideas, and learn with an AI companion. Upload a file and tell AUREX AI exactly what to edit, add, remove or improve.</p>
+    </section>
+
+    <section class="owner-panel" id="ownerPanel" hidden></section>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+    <aside class="chat-sidebar" id="chatSidebar" aria-label="Chat menu" hidden>
+      <div class="sidebar-profile-head">
+        <img id="sidebarProfileAvatar" src="/assets/dd-ai-user-avatar.jpg" alt="User profile">
+        <div class="sidebar-profile-copy"><b id="sidebarProfileName">AUREX AI USER</b><small id="sidebarProfileEmail">Sign in to sync your chats</small><span id="sidebarProfileUsername">@user</span></div>
+        <button id="sidebarClose" type="button" aria-label="Close menu">×</button>
+      </div>
+      <div class="sidebar-quick-actions">
+        <button class="sidebar-item" id="sidebarNewChat" type="button"><span class="side-action-icon">＋</span><span>New Chat</span></button>
+        <button class="sidebar-item" type="button" data-sidebar-info="Explore"><span class="side-action-icon">▦</span><span>Explore AI</span></button>
+      </div>
+      <div class="sidebar-promo"><b>AUREX AI PREMIUM</b><small>Explore your AI experience</small></div>
+      <div class="sidebar-history-title">Chat History</div><div class="sidebar-history" id="sidebarHistory"><div class="sidebar-empty">Your recent chats will appear here.</div></div>
+      <button class="sidebar-account" id="sidebarAccount" type="button">◉ <span><b>Profile & Settings</b><small>AUREX AI</small></span> ⚙</button>
+    </aside>
+    <section class="chat-area" id="chatArea" aria-live="polite">
+      <div class="welcome-note" id="welcomeNote" aria-label="AUREX AI"><img class="welcome-center-logo" src="/assets/aurex-mark.svg" alt="AUREX AI pastel mascot logo"><span class="welcome-logo-credit">© AUREX AI</span></div>
+      <div id="messages"></div>
+    </section>
+
+    <div class="credit-status" id="creditStatus" aria-live="polite"><span class="credit-spark">✦</span><strong id="creditCount">∞</strong><span>APP CHAT LIMIT</span><small id="creditReset"></small></div>
+    <div class="attachment-preview" id="attachmentPreview" hidden></div>
+    <form class="composer" id="composer">
+      <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+      <input id="photoInput" type="file" accept="image/*" multiple hidden>
+      <input id="fileInput" type="file" accept="image/*,.txt,.md,.csv,.json,.html,.htm,.css,.js,.mjs,.cjs,.ts,.tsx,.jsx,.py,.java,.c,.cpp,.h,.hpp,.go,.rs,.php,.rb,.sh,.sql,.xml,.yml,.yaml,.toml,.ini,.log" multiple hidden>
+      <button class="attach-btn" type="button" id="attachBtn" aria-label="Add attachment" title="Add attachment">＋</button>
+      <div class="attach-menu" id="attachMenu" hidden role="dialog" aria-label="Add to message">
+        <div class="attach-sheet-handle" aria-hidden="true"></div>
+        <div class="attach-card-row">
+          <button class="attach-card" type="button" data-source="cameraInput">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.5-2h7l1.5 2h3A2 2 0 0 1 22 10.5v8A2 2 0 0 1 20 20.5H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="14.5" r="3.5"/></svg>
+            <span>Camera</span>
+          </button>
+          <button class="attach-card" type="button" data-source="photoInput">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="4"/><circle cx="8" cy="9" r="1.5"/><path d="m3.5 17 5-5 3.5 3 3.5-4 5 5"/></svg>
+            <span>Photos</span>
+          </button>
+          <button class="attach-card" type="button" data-source="fileInput">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M3.5 9h17"/></svg>
+            <span>Files</span>
+          </button>
+        </div>
+        <button class="attach-sheet-row" type="button" id="attachSearchBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+          <span>Search</span>
+        </button>
+      </div>
+      <textarea id="question" rows="1" maxlength="5000" placeholder="Type your message in any language..." aria-label="Message"></textarea>
+      <button class="voice-launch-btn" id="voiceLaunchBtn" type="button" aria-label="Open voice assistant" title="Voice assistant"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21m-4 0h8"/></svg></button>
+      <button class="send-btn" id="sendBtn" type="submit" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></button>
+    </form>
+    <div class="upload-hint">＋ CAMERA · PHOTOS · FILES · IMAGE VISION</div>
+    <footer class="footer"><span>✦ ᴅᴅ ᴀɪ</span><span>CHAT · LEARN · GROW</span></footer>
+    <div class="maker-credit">ᴍᴀᴅᴇ ʙʏ : ᴅᴇʙᴀsɪsʜ ᴅᴇʙɴᴀᴛʜ</div>
+  </main>
+
+  <section class="profile-screen" id="profileScreen" aria-label="Profile and settings" aria-hidden="true" hidden>
+    <header class="profile-topbar"><button type="button" class="profile-back" id="profileBack" aria-label="Back">←</button><div class="profile-top-title">Profile</div><span class="profile-top-spacer"></span></header>
+    <div class="profile-hero"><div class="profile-avatar-wrap"><img class="profile-avatar" id="profileAccountAvatar" src="/assets/aurex-mark.svg" alt="Account profile"><span class="profile-online"></span></div><h1 id="profileAccountName">AUREX AI USER</h1><p id="profileAccountEmail">Signed in account</p><div class="profile-premium-chip"><span>✦</span> PREMIUM EXPERIENCE</div></div>
+    <section class="profile-card" aria-label="Account details">
+      <button class="profile-row" data-profile-action="email" type="button"><span class="profile-row-icon">✉</span><span class="profile-row-copy"><b>Add email</b><small>Keep your account up to date</small></span><span class="profile-chevron">›</span></button>
+      <button class="profile-row" data-profile-action="age" type="button"><span class="profile-row-icon">♙</span><span class="profile-row-copy"><b>Age</b><small>Verify your age</small></span><span class="profile-action">Verify</span><span class="profile-chevron">›</span></button>
+      <button class="profile-row" data-profile-action="subscription" type="button"><span class="profile-row-icon">♧</span><span class="profile-row-copy"><b>Subscription</b><small>Your current plan</small></span><span class="profile-value">Free</span></button>
+      <button class="profile-row profile-upgrade" data-profile-action="premium" type="button"><span class="profile-row-icon">✧</span><span class="profile-row-copy"><b>Explore premium</b><small>Unlock more from DD AI</small></span><span class="profile-chevron">›</span></button>
+    </section>
+    <div class="profile-section-label">PREFERENCES &amp; SETTINGS</div>
+    <section class="profile-card profile-settings-card">
+      <button class="profile-row" data-profile-action="notifications" type="button"><span class="profile-row-icon">♧</span><span class="profile-row-copy"><b>Notifications</b><small>Manage alerts</small></span><span class="profile-chevron">›</span></button>
+      <button class="profile-row" data-profile-action="voice" type="button"><span class="profile-row-icon">〽</span><span class="profile-row-copy"><b>Voice</b><small>Language and voice options</small></span><span class="profile-chevron">›</span></button>
+      <button class="profile-row" data-profile-action="privacy" type="button"><span class="profile-row-icon">◇</span><span class="profile-row-copy"><b>Privacy &amp; security</b><small>Control your privacy</small></span><span class="profile-chevron">›</span></button>
+      <button class="profile-row" data-profile-action="history" type="button"><span class="profile-row-icon">◷</span><span class="profile-row-copy"><b>Chat history</b><small>History and data</small></span><span class="profile-chevron">›</span></button>
+    </section>
+    <button class="profile-logout-btn" id="profileLogoutBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3m9-8h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7"/></svg>
+      <span>Log out</span>
+    </button>
+    <div class="profile-footer">ᴅᴅ ᴀɪ <span>·</span> MADE WITH CARE</div>
+  </section>
+  <section class="voice-welcome onboarding" id="voiceWelcome" aria-label="AUREX AI introduction">
+    <div class="onboarding-track" id="onboardingTrack">
+      <article class="onboarding-slide voice-intro-slide">
+        <section class="voice-screen voice-inline" id="voiceScreen" aria-label="AUREX AI Voice Assistant" aria-hidden="false">
+          <div class="voice-card-brand">AUREX AI</div>
+          <div class="voice-center">
+            <div class="voice-orb" id="voiceOrb" role="button" tabindex="0" aria-label="Tap to speak">
+              <div class="voice-robot-wrap" aria-hidden="true">
+                <img class="voice-robot-img" src="/assets/aurex-white-robot.png" alt="">
+                <span class="robot-brow brow-left" aria-hidden="true"></span>
+                <span class="robot-brow brow-right" aria-hidden="true"></span>
+                <span class="voice-robot-eye eye-left" aria-hidden="true"></span>
+                <span class="voice-robot-eye eye-right" aria-hidden="true"></span>
+                <span class="robot-mouth" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="voice-status" id="voiceStatus">Hey, can you help me?</div>
+            <div class="voice-transcript" id="voiceTranscript">Listening…</div>
+          </div>
+          <div class="voice-bottom"><button type="button" class="voice-language" id="voiceLanguageBtn">ENGLISH (INDIA) · CHANGE</button><div class="voice-controls"><button type="button" class="voice-mute-btn" id="voiceMuteBtn" aria-label="Start listening"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21m-4 0h8"/></svg></button><button type="button" class="voice-pause-btn" id="voicePauseBtn" aria-label="Pause voice assistant">Ⅱ</button><button type="button" class="voice-end-btn" id="voiceEndBtn" aria-label="Stop listening"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg></button><button type="button" class="voice-call-end-btn" id="voiceCallEndBtn" aria-label="End voice call" title="End call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 14.2c4.5-4.1 9.9-4.1 14.4 0l-2.1 3.1a1.5 1.5 0 0 1-1.8.5l-2.1-.9a1.5 1.5 0 0 1-.9-1.4v-.7a10 10 0 0 0-2.6 0v.7a1.5 1.5 0 0 1-.9 1.4l-2.1.9a1.5 1.5 0 0 1-1.8-.5z" transform="rotate(180 12 12)"/></svg></button></div></div>
+        </section>
+        <div class="onboarding-copy"><h1>AUREX AI VOICE</h1><span class="how-pill">How It Works</span><p>Talk naturally with AI using your voice. Enjoy a smooth, smart, and premium voice experience.</p></div>
+        <div class="onboarding-swipe-hint">SWIPE TO EXPLORE <span>›</span></div>
+      </article>
+      <article class="onboarding-slide black-splash-slide">
+        <div class="black-splash-art"><img src="/assets/aurex-user-mark.png" alt="AUREX AI logo"><small>© AUREX AI</small></div>
+        <div class="onboarding-copy"><span class="how-pill">How It Works</span><p>The DD AI splash screen appears when you launch the app, displaying the DD AI logo on a black background while the application loads.</p></div>
+        <div class="onboarding-swipe-hint">SWIPE TO EXPLORE <span>›</span></div>
+      </article>
+      <article class="onboarding-slide white-flame-slide">
+        <div class="white-flame-art"><img src="/assets/aurex-mark.svg" alt="AUREX AI pastel mascot logo"></div>
+        <div class="onboarding-copy"><span class="how-pill">How It Works</span><p>DD AI is your personal AI assistant. Ask questions, explore ideas, learn new things, upload files, and create or edit content through simple text and voice commands.</p></div>
+        <div class="onboarding-swipe-hint">SWIPE TO RULES <span>›</span></div>
+      </article>
+      <article class="onboarding-slide rules-slide">
+        <div class="rules-scroll">
+          <h1 class="warnings-title">WARNINGS</h1>
+          <h2>RULES TO USE :</h2>
+          <ol>
+            <li>Users must not use DD AI to promote, encourage, or facilitate illegal activities, scams, fraud, hacking, or harmful behavior. Any misuse of the platform may result in restricted access or account suspension.</li>
+            <li>Every DD AI user must treat others with kindness and respect. Bullying, harassment, hate speech, personal attacks, and threatening behavior are strictly prohibited. Violations may result in warnings, temporary suspension, or permanent account termination.</li>
+            <li>All users must respect Debasish Debnath (Founder &amp; Owner of DD AI). Abusive language, insults, harassment, threats, or disrespect towards the owner are strictly prohibited. Violations may result in account suspension or permanent termination.</li>
+          </ol>
+        </div>
+        <button class="start-new-chat" id="startNewChatVoice" type="button">Start New Chat</button>
+      </article>
+    </div>
+    <div class="onboarding-pagination" id="onboardingPagination" aria-label="Introduction page"><i class="active"></i><i></i><i></i><i></i></div>
+    <button class="onboarding-next" id="onboardingNext" type="button" aria-label="Next page">›</button>
+    <button class="voice-welcome-close" id="voiceWelcomeClose" type="button" aria-label="Skip introduction">×</button>
+  </section>
+
+
+  <script src="/app.js?v=aurex-profile-chat-history-v7"></script>
+  <script>
+(function(){
+  const ids=["ddaiLoginHome","ddaiLoginFormScreen","ddaiOtpScreen"];
+  function show(id){ids.forEach(x=>{const el=document.getElementById(x);if(el)el.hidden=x!==id;});}
+  function enterGuestChat(){
+    // Local guest session: reveal the chat immediately without Firebase.
+    window.__DDAI_DEMO_MODE=true;
+    try{localStorage.setItem("ddai_device_connected","yes");}catch(_){}
+    document.body.classList.remove("ddai-auth-required","device-connect-open","voice-open");
+    document.body.classList.add("ddai-demo-session");
+    const gate=document.getElementById("ddaiAuthGate");
+    if(gate){gate.hidden=true;gate.style.display="none";}
+    const splash=document.getElementById("ddAiLaunchSplash");
+    if(splash){splash.classList.add("is-hidden");splash.hidden=true;splash.style.display="none";}
+    const intro=document.getElementById("voiceWelcome");
+    if(intro){intro.hidden=true;intro.setAttribute("hidden","");intro.style.display="none";}
+    const voice=document.getElementById("voiceScreen");
+    if(voice){voice.hidden=true;voice.style.display="none";}
+    window.dispatchEvent(new CustomEvent("ddai-auth-ready",{detail:{uid:"demo-local",email:"",displayName:"GUEST",isDemo:true}}));
+  }
+  document.addEventListener("click",function(e){
+    const id=e.target&&e.target.closest?e.target.closest("button")?.id:"";
+    if(id==="ddaiLoginAnother" || id==="ddaiEmailLogin")show("ddaiLoginFormScreen");
+    if(id==="ddaiXLogin"){const m=document.getElementById("ddaiHomeAuthMessage");if(m)m.textContent="X sign-in needs X Developer OAuth setup.";}
+    if(id==="ddaiBackHome")show("ddaiLoginHome");
+    if(id==="ddaiBackEmail")show("ddaiLoginFormScreen");
+    if(id==="ddaiDemoAccount")enterGuestChat();
+  });
+  window.addEventListener("error",function(e){
+    const m=document.getElementById("ddaiAuthMessage");
+    if(m && /firebase|auth/i.test(String(e.message||"")))m.textContent="Sign-in could not load. Check internet and Firebase settings.";
+  });
+})();
+</script>
+<script type="module" src="/firebase-auth.js?v=aurex-infrlo-login-v28"></script>
+  <script>
+    (function(){
+      const root=document.getElementById('voiceWelcome');
+      const track=document.getElementById('onboardingTrack');
+      const dots=[...document.querySelectorAll('#onboardingPagination i')];
+      const next=document.getElementById('onboardingNext');
+      if(!root||!track)return;
+      let page=0,startX=0,startY=0,tracking=false;
+      const render=()=>{track.style.transform='translateX(-'+(page*25)+'%)';dots.forEach((dot,i)=>dot.classList.toggle('active',i===page));if(next)next.hidden=page===3;const pagination=document.getElementById('onboardingPagination');if(pagination)pagination.hidden=page===3;};
+      const move=delta=>{page=Math.max(0,Math.min(3,page+delta));render()};
+      next?.addEventListener('click',()=>move(1));
+      track.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY;tracking=true;});
+      track.addEventListener('pointerup',e=>{if(!tracking)return;tracking=false;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)move(dx<0?1:-1);});
+      track.addEventListener('pointercancel',()=>tracking=false);
+      root.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+      render();
+    })();
+  </script>
+  <script>
+    (function(){const splash=document.getElementById('ddAiLaunchSplash');const hide=()=>{if(!splash)return;splash.style.opacity='0';setTimeout(()=>splash.remove(),380)};window.addEventListener('load',()=>setTimeout(hide,1900),{once:true});setTimeout(hide,6000);if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('/service-worker.js').catch(()=>{}),{once:true});}})();
+  </script>
+
+<script>
+(function(){
+  const plus=document.getElementById('ownerBtn');
+  if(plus){
+    const fresh=plus.cloneNode(true);plus.replaceWith(fresh);
+    fresh.title='New chat';fresh.setAttribute('aria-label','New chat');
+    fresh.addEventListener('click',function(e){
+      e.preventDefault();
+      const reset=document.getElementById('sidebarNewChat');
+      if(reset){reset.click();return;}
+      const msg=document.getElementById('messages');if(msg)msg.replaceChildren();
+      const input=document.getElementById('messageInput')||document.querySelector('textarea');if(input)input.value='';
+      const welcome=document.getElementById('welcomeNote');if(welcome)welcome.hidden=false;
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

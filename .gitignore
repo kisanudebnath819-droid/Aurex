@@ -1,0 +1,9 @@
+
+.env
+.env.*
+!.env.example
+node_modules/
+android/.gradle/
+android/**/build/
+*.jks
+*.keystore

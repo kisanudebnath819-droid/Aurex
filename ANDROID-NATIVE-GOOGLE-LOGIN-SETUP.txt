@@ -1,0 +1,14 @@
+AUREX AI — Android Native Google Login integration
+
+This ZIP contains the original AUREX AI web/PWA project plus an Android wrapper source project under ./android.
+The native wrapper uses Android Credential Manager (Google ID token) and exchanges that token with the existing Firebase Authentication project. The original browser/PWA Google login remains as fallback when running outside the Android wrapper.
+
+IMPORTANT:
+1. This is Android Studio source, not a prebuilt APK. Build it in Android Studio with JDK 17 and Android SDK 35.
+2. Firebase project dd-ai-9a31c and package com.aurex.ai are configured in android/app/google-services.json.
+3. In Firebase Console, enable Google provider. Add the SHA-1 and SHA-256 fingerprints of the Android signing certificate (debug and release as applicable) to the Android app settings. Then download a fresh google-services.json if Firebase requests it.
+4. Ensure the Web OAuth client ID in MainActivity.java matches the Web application OAuth client ID in Google Cloud Console. Current configured ID is the type-3 client supplied in google-services.json.
+5. The wrapper loads http://127.0.0.1:3000. For this development setup, start the existing AUREX Node server in Termux first (bash start.sh), then launch the Android app. A production build should serve the app over HTTPS or bundle/host the web app appropriately.
+6. Do not publish the APK until SHA fingerprints, OAuth consent screen, authorized domains, and release signing are configured and tested.
+
+The PWA itself cannot open Android's native account chooser. The native chooser is available only when AUREX is opened inside this Android wrapper.

@@ -1,0 +1,27 @@
+AUREX AI — Native Android Google Account Chooser
+
+The native integration is already included in this source:
+- android/app/src/main/java/com/aurex/ai/MainActivity.java calls Android Credential Manager.
+- public/firebase-auth.js exchanges the returned Google ID token with Firebase Authentication.
+- The browser/PWA login remains unchanged as fallback.
+
+IMPORTANT: This ZIP is source code, not an APK. Termux Java/Gradle alone are not enough; a compatible Android SDK platform and build-tools must also be installed. This project targets compileSdk 35 and uses Android Gradle Plugin 8.7.3.
+
+Recommended build route when you only have a phone/Termux:
+1. Upload this extracted project to a GitHub repository (keep .env and any private keys out of GitHub).
+2. Open the repository's Actions tab.
+3. Run “Build AUREX AI Android APK” (or push a change under android/).
+4. Open the completed workflow run and download the “AUREX-AI-debug-apk” artifact.
+5. Extract app-debug.apk on the phone and install it.
+
+Before sign-in works:
+- Enable Google as a provider in Firebase Authentication for project dd-ai-9a31c.
+- Add the SHA-1 and SHA-256 fingerprints of the APK signing certificate to the Firebase Android app (com.aurex.ai), then refresh google-services.json if Firebase requests it.
+- Ensure the Web OAuth client ID in MainActivity.java matches the Web client ID in Google Cloud Console.
+
+Runtime note:
+- Start the AUREX Node server in Termux with `bash start.sh` first.
+- Then launch the installed AUREX AI Android app. The wrapper loads http://127.0.0.1:3000.
+- Keep the Termux server running while using the wrapper.
+
+No web/PWA layout or other app features have been intentionally changed by this update. The GitHub Actions workflow only adds a repeatable APK build route.

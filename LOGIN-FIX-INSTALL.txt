@@ -1,0 +1,13 @@
+DD AI LOGIN FIX
+
+This archive contains the complete DD_Maths_Help_AI project at its root.
+Extract it directly into ~/storage/downloads/DD_Maths_Help_AI (overwrite existing files).
+The login gate is fixed to cover the viewport, so the chat screen cannot show behind it.
+The app chat, voice assistant, server, and existing assets are otherwise preserved.
+
+Termux:
+cd ~/storage/downloads/DD_Maths_Help_AI
+unzip -o ~/storage/downloads/DD_AI_LOGIN_FIXED.zip
+bash start.sh
+
+If port 3000 is already running, do not start a second server. Refresh Chrome and clear the site cache if needed.
