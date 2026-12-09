@@ -1,0 +1,18 @@
+AUREX AI — Google Account Chooser
+
+The Android app uses Google's Android Credential Manager with the Google ID option.
+When the user taps Continue with Google inside the installed AUREX Android app,
+Android/Google displays the native account chooser and lists Google accounts already
+added to that device. The user can select an account or add another account.
+
+This is the real system chooser (rather than a web page imitating Google's UI), so
+its exact visual appearance, account avatars, names, spacing, and wording are controlled
+by Android and Google Play services and can vary by Android/device version. The app
+cannot safely or legitimately draw the actual device account list itself.
+
+Important:
+- The native chooser is available in the Android wrapper under ./android.
+- The browser/PWA fallback continues to use Firebase's web Google sign-in flow.
+- Firebase Google provider, OAuth client ID, and signing-certificate SHA fingerprints
+  must be correctly configured as described in ANDROID-NATIVE-GOOGLE-LOGIN-SETUP.txt.
+- The Android wrapper currently loads http://127.0.0.1:3000 for the development setup.

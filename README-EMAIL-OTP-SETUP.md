@@ -6,7 +6,7 @@ The email flow now sends a 8-digit code, verifies it on the server, and signs th
 Required server configuration (never commit these values):
 1. Create a Google App Password for the Gmail account used to send DD AI email. Do not use the normal Gmail password.
 2. Set SMTP_HOST=smtp.gmail.com, SMTP_PORT=465, SMTP_USER, SMTP_PASS, and SMTP_FROM in the server .env file.
-3. In Firebase Console, create a Firebase Admin service-account key for project dd-ai-9a31c. Encode the complete JSON file as Base64 and set FIREBASE_SERVICE_ACCOUNT_BASE64 in the server environment. Do not place the JSON key file in this project ZIP or public folder.
+3. In Firebase Console, create a Firebase Admin service-account key for project aurexai-2026. Encode the complete JSON file as Base64 and set FIREBASE_SERVICE_ACCOUNT_BASE64 in the server environment. Do not place the JSON key file in this project ZIP or public folder.
 4. Set OTP_PEPPER to a long random secret.
 5. Run npm install, then start the server. The server must run on Node.js 20 or newer.
 

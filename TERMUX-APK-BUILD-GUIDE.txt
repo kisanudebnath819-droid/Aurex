@@ -15,7 +15,7 @@ Recommended build route when you only have a phone/Termux:
 5. Extract app-debug.apk on the phone and install it.
 
 Before sign-in works:
-- Enable Google as a provider in Firebase Authentication for project dd-ai-9a31c.
+- Enable Google as a provider in Firebase Authentication for project aurexai-2026.
 - Add the SHA-1 and SHA-256 fingerprints of the APK signing certificate to the Firebase Android app (com.aurex.ai), then refresh google-services.json if Firebase requests it.
 - Ensure the Web OAuth client ID in MainActivity.java matches the Web client ID in Google Cloud Console.
 

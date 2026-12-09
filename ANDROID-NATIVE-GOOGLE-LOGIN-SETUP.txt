@@ -5,7 +5,7 @@ The native wrapper uses Android Credential Manager (Google ID token) and exchang
 
 IMPORTANT:
 1. This is Android Studio source, not a prebuilt APK. Build it in Android Studio with JDK 17 and Android SDK 35.
-2. Firebase project dd-ai-9a31c and package com.aurex.ai are configured in android/app/google-services.json.
+2. Firebase project aurexai-2026 and package com.aurex.ai are configured in android/app/google-services.json.
 3. In Firebase Console, enable Google provider. Add the SHA-1 and SHA-256 fingerprints of the Android signing certificate (debug and release as applicable) to the Android app settings. Then download a fresh google-services.json if Firebase requests it.
 4. Ensure the Web OAuth client ID in MainActivity.java matches the Web application OAuth client ID in Google Cloud Console. Current configured ID is the type-3 client supplied in google-services.json.
 5. The wrapper loads http://127.0.0.1:3000. For this development setup, start the existing AUREX Node server in Termux first (bash start.sh), then launch the Android app. A production build should serve the app over HTTPS or bundle/host the web app appropriately.

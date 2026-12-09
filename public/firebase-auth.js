@@ -2,13 +2,13 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/fireba
 import { getAuth, GoogleAuthProvider, OAuthProvider, signInWithPopup, signInWithRedirect, signInWithCredential, getRedirectResult, onAuthStateChanged, setPersistence, browserLocalPersistence, signInAnonymously, signInWithCustomToken, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAnbeMpCNJl-Y674nLFSdNs4ZS1XriHGgo",
-  authDomain: "dd-ai-9a31c.firebaseapp.com",
-  projectId: "dd-ai-9a31c",
-  storageBucket: "dd-ai-9a31c.firebasestorage.app",
-  messagingSenderId: "224054895079",
-  appId: "1:224054895079:web:051608ea93784262415d42",
-  measurementId: "G-SG0ECYL061"
+  apiKey: "AIzaSyDzWZRSrWYeKrrpBPrrgK1vlHxwg4Um-kY",
+  authDomain: "aurexai-2026.firebaseapp.com",
+  projectId: "aurexai-2026",
+  storageBucket: "aurexai-2026.firebasestorage.app",
+  messagingSenderId: "960661765782",
+  appId: "1:960661765782:web:3f720d8cedf0267342ccb7",
+  measurementId: "G-5F6FLRW027"
 };
 const app=initializeApp(firebaseConfig), auth=getAuth(app);
 const gate=document.getElementById("ddaiAuthGate");
