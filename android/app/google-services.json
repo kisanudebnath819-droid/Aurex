@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "960661765782-cmodjdrsl58k2hl4siv400vputgdht52.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aurex.ai",
+            "certificate_hash": "06bd739f9bab0b6381426387f9868accf52903a6"
+          }
+        },
+        {
           "client_id": "960661765782-mua04ihm69fi10t634d90vb9l4ijqnr8.apps.googleusercontent.com",
           "client_type": 3
         }
