@@ -14,19 +14,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "960661765782-84rpf9g6aka7ee9g3aqofprul09e45du.apps.googleusercontent.com",
+          "client_id": "960661765782-1fgi922qbdbrnijm2r2ahi4pmsn5imra.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.aurex.ai",
-            "certificate_hash": "7e457b7951a60be5492f595d1ee672a4e2c10fdd"
-          }
-        },
-        {
-          "client_id": "960661765782-aocbt7d17r7nqo8n56140677mdalh88r.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.aurex.ai",
-            "certificate_hash": "af6c34eae36a21797332c3193d95460dbdee7e2f"
+            "certificate_hash": "f2cddd3fc500f80483ed141f4e00119a315542b0"
           }
         },
         {
